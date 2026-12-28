@@ -8,21 +8,21 @@ LICENSE_SOURCE="$ROOT/LICENSE.md"
 MINESHAFT_NOTICE_SOURCE="$ROOT/docs/legal/MINESHAFT-NOTICE.txt"
 
 DIST_DIR="$ROOT/dist"
-APP_NAME="Orca Unlocker"
+APP_NAME="Orca Unlocker Next"
 APP="$DIST_DIR/$APP_NAME.app"
-ZIP="$DIST_DIR/Orca-Unlocker-macOS.zip"
+ZIP="$DIST_DIR/Orca-Unlocker-Next-macOS.zip"
 
 VERSION="${ORCAUNLOCKER_VERSION:-0.1.0}"
 BUILD_NUMBER="${ORCAUNLOCKER_BUILD:-1}"
-BUNDLE_ID="${ORCAUNLOCKER_BUNDLE_ID:-com.orcaunlocker.app}"
+BUNDLE_ID="${ORCAUNLOCKER_BUNDLE_ID:-com.xavifortes.orcaunlockernext}"
 
 ICON_SOURCE="${ORCAUNLOCKER_ICON:-$ROOT/icons/orca_icon.png}"
-ICON_NAME="OrcaUnlocker.icns"
+ICON_NAME="OrcaUnlockerNext.icns"
 
 BANNER_SOURCE="$ROOT/icons/orca_banner.png"
 BANNER_NAME="orca_banner.png"
 
-DEFAULT_SETTINGS_SOURCE="$ROOT/Sources/MiningOrcaLauncherCore/Resources/default-settings.json"
+DEFAULT_SETTINGS_SOURCE="$ROOT/Sources/OrcaUnlockerNextLauncherCore/Resources/default-settings.json"
 
 #
 # Validate inputs.
@@ -150,8 +150,8 @@ build_universal_helper() {
   # Keep the existing helper build script as the authoritative native build.
   "$ROOT/scripts/build-helper.sh"
 
-  local native_helper="$ROOT/helper/target/release/miningorca-steam-helper"
-  local output="$BUILD_TMP/miningorca-steam-helper"
+  local native_helper="$ROOT/helper/target/release/orca-unlocker-next-steam-helper"
+  local output="$BUILD_TMP/orca-unlocker-next-steam-helper"
   local native_archs missing_target cross_helper
 
   if [[ ! -x "$native_helper" ]]; then
@@ -253,7 +253,7 @@ EOF
   RUSTC="$toolchain_rustc" \
     "$toolchain_cargo" "${cargo_args[@]}"
 
-  cross_helper="$ROOT/helper/target/$missing_target/release/miningorca-steam-helper"
+  cross_helper="$ROOT/helper/target/$missing_target/release/orca-unlocker-next-steam-helper"
 
   if [[ ! -x "$cross_helper" ]]; then
     echo "Cross-compiled Steam helper is missing: $cross_helper" >&2
@@ -275,13 +275,13 @@ build_swift_slice() {
   local triple="$1"
   local scratch="$2"
 
-  echo "[build-app] Building OrcaUnlockerApp for $triple..." >&2
+  echo "[build-app] Building OrcaUnlockerNextApp for $triple..." >&2
 
   swift build \
     -c release \
     --triple "$triple" \
     --scratch-path "$scratch" \
-    --product OrcaUnlockerApp >&2
+    --product OrcaUnlockerNextApp >&2
 
   swift build \
     -c release \
@@ -300,9 +300,9 @@ SWIFT_X86_64_SCRATCH="$BUILD_TMP/swift-x86_64"
 ARM64_BIN_DIR="$(build_swift_slice arm64-apple-macosx "$SWIFT_ARM64_SCRATCH")"
 X86_64_BIN_DIR="$(build_swift_slice x86_64-apple-macosx "$SWIFT_X86_64_SCRATCH")"
 
-ARM64_APP_EXECUTABLE="$ARM64_BIN_DIR/OrcaUnlockerApp"
-X86_64_APP_EXECUTABLE="$X86_64_BIN_DIR/OrcaUnlockerApp"
-APP_EXECUTABLE="$BUILD_TMP/OrcaUnlockerApp"
+ARM64_APP_EXECUTABLE="$ARM64_BIN_DIR/OrcaUnlockerNextApp"
+X86_64_APP_EXECUTABLE="$X86_64_BIN_DIR/OrcaUnlockerNextApp"
+APP_EXECUTABLE="$BUILD_TMP/OrcaUnlockerNextApp"
 
 if [[ ! -x "$ARM64_APP_EXECUTABLE" ]]; then
   echo "arm64 app executable is missing: $ARM64_APP_EXECUTABLE" >&2
@@ -321,13 +321,13 @@ fi
   -output "$APP_EXECUTABLE"
 
 chmod +x "$APP_EXECUTABLE"
-require_universal "$APP_EXECUTABLE" "Orca Unlocker launcher"
+require_universal "$APP_EXECUTABLE" "Orca Unlocker Next launcher"
 
 #
 # Prepare application bundle.
 #
 
-ICONSET="$DIST_DIR/OrcaUnlocker.iconset"
+ICONSET="$DIST_DIR/OrcaUnlockerNext.iconset"
 
 rm -rf \
   "$APP" \
@@ -379,11 +379,11 @@ rm -rf "$ICONSET"
 
 cp \
   "$APP_EXECUTABLE" \
-  "$APP/Contents/MacOS/OrcaUnlocker"
+  "$APP/Contents/MacOS/OrcaUnlockerNext"
 
 cp \
   "$LICENSE_SOURCE" \
-  "$APP/Contents/Resources/Licenses/OrcaUnlocker-LICENSE.md"
+  "$APP/Contents/Resources/Licenses/OrcaUnlockerNext-LICENSE.md"
 
 cp \
   "$MINESHAFT_NOTICE_SOURCE" \
@@ -391,7 +391,7 @@ cp \
 
 cp \
   "$HELPER_EXECUTABLE" \
-  "$APP/Contents/MacOS/miningorca-steam-helper"
+  "$APP/Contents/MacOS/orca-unlocker-next-steam-helper"
 
 # Packaged application resources are loaded through Bundle.main.
 cp \
@@ -418,10 +418,10 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <plist version="1.0">
 <dict>
     <key>CFBundleDisplayName</key>
-    <string>Orca Unlocker</string>
+    <string>Orca Unlocker Next</string>
 
     <key>CFBundleExecutable</key>
-    <string>OrcaUnlocker</string>
+    <string>OrcaUnlockerNext</string>
 
     <key>CFBundleIdentifier</key>
     <string>$BUNDLE_ID</string>
@@ -433,7 +433,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <string>6.0</string>
 
     <key>CFBundleName</key>
-    <string>Orca Unlocker</string>
+    <string>Orca Unlocker Next</string>
 
     <key>CFBundlePackageType</key>
     <string>APPL</string>
@@ -448,7 +448,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <string>public.app-category.utilities</string>
 
     <key>NSHumanReadableCopyright</key>
-    <string>Copyright © 2026 MiningOrca</string>
+    <string>Copyright © 2026 MiningOrca. Orca Unlocker Next maintained by XaviFortes.</string>
 
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
@@ -460,8 +460,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 PLIST
 
 chmod +x \
-  "$APP/Contents/MacOS/OrcaUnlocker" \
-  "$APP/Contents/MacOS/miningorca-steam-helper"
+  "$APP/Contents/MacOS/OrcaUnlockerNext" \
+  "$APP/Contents/MacOS/orca-unlocker-next-steam-helper"
 
 #
 # Validate packaged resources before signing.
@@ -486,8 +486,8 @@ if [[ ! -f "$APP/Contents/Resources/Runtime/manifest.json" ]]; then
   exit 1
 fi
 
-if [[ ! -f "$APP/Contents/Resources/Licenses/OrcaUnlocker-LICENSE.md" ]]; then
-  echo "Packaged Orca Unlocker license is missing." >&2
+if [[ ! -f "$APP/Contents/Resources/Licenses/OrcaUnlockerNext-LICENSE.md" ]]; then
+  echo "Packaged Orca Unlocker Next license is missing." >&2
   exit 1
 fi
 
@@ -500,8 +500,8 @@ fi
 # Verify final packaged architectures before signing.
 #
 
-require_universal "$APP/Contents/MacOS/OrcaUnlocker" "Packaged Orca Unlocker launcher"
-require_universal "$APP/Contents/MacOS/miningorca-steam-helper" "Packaged Steam helper"
+require_universal "$APP/Contents/MacOS/OrcaUnlockerNext" "Packaged Orca Unlocker Next launcher"
+require_universal "$APP/Contents/MacOS/orca-unlocker-next-steam-helper" "Packaged Steam helper"
 
 RUNTIME_DYLIB_COUNT=0
 for runtime_dylib in "$APP/Contents/Resources/Runtime/"*.dylib; do
@@ -527,7 +527,7 @@ fi
 /usr/bin/codesign \
   --force \
   --sign - \
-  "$APP/Contents/MacOS/miningorca-steam-helper"
+  "$APP/Contents/MacOS/orca-unlocker-next-steam-helper"
 
 #
 # Sign and seal the application.
@@ -547,7 +547,7 @@ fi
   --strict \
   --all-architectures \
   --verbose=2 \
-  "$APP/Contents/MacOS/miningorca-steam-helper"
+  "$APP/Contents/MacOS/orca-unlocker-next-steam-helper"
 
 /usr/bin/codesign \
   --verify \

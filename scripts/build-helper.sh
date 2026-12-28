@@ -8,7 +8,7 @@ cargo build \
   --locked \
   --release
 
-HELPER="$ROOT/helper/target/release/miningorca-steam-helper"
+HELPER="$ROOT/helper/target/release/orca-unlocker-next-steam-helper"
 
 echo
 echo "Helper: $HELPER"

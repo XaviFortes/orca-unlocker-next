@@ -131,7 +131,7 @@ actor SteamArtworkService {
         return SteamArtwork(
             portraitURL: resolved.0,
             // Hero artwork is local-cache-only for now. The application banner is
-            // reserved for Mining Orca artwork rather than a per-game Steam hero.
+            // reserved for Orca Unlocker Next artwork rather than a per-game Steam hero.
             heroURL: local.heroURL,
             headerURL: resolved.1,
             iconURL: local.iconURL

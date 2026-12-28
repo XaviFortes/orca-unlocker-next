@@ -109,7 +109,7 @@ package enum RuntimeConfigCodec {
         let lowViolence = policy.lowViolence.map { $0 ? "true" : "false" } ?? "valve"
 
         var lines = [
-            "# Orca Unlocker runtime policy.",
+            "# Orca Unlocker Next runtime policy.",
             "#",
             "# All means all current and future DLC.",
             "# Explicit means only the listed DLC, even when every current DLC is listed.",

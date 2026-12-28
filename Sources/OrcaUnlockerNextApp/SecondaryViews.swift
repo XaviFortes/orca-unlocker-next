@@ -1,6 +1,6 @@
 import AppKit
 import SwiftUI
-import MiningOrcaLauncherCore
+import OrcaUnlockerNextLauncherCore
 
 struct DLCListView: View {
     @ObservedObject var model: LauncherAppModel

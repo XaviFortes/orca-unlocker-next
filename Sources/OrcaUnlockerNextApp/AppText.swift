@@ -1,8 +1,8 @@
-import MiningOrcaLauncherCore
+import OrcaUnlockerNextLauncherCore
 
 enum AppText {
     enum Common {
-        static let appName = "Orca Unlocker"
+        static let appName = "Orca Unlocker Next"
         static let ok = "OK"
         static let open = "Open"
         static let proxy = "Proxy"
@@ -40,7 +40,7 @@ enum AppText {
         static let steamRunning = "Steam is running"
         static let steamRunningCancel = "I'm not ready for this"
         static let steamRunningContinue = "Continue"
-        static let steamRunningMessage = "This operation needs to modify Steam's localconfig.vdf. Continue lets MiningOrca restart Steam automatically and continue."
+        static let steamRunningMessage = "This operation needs to modify Steam's localconfig.vdf. Continue lets Orca Unlocker Next restart Steam automatically and continue."
         static let openInSteam = "Open in Steam"
 
         static let restoreOriginal = "Restore Original"
@@ -209,7 +209,7 @@ enum AppText {
         static let checkNowHelp = "Refresh installation state without rediscovering DLCs."
         static let stopDebug = "Stop Debug"
         static let runDebug = "Run Debug"
-        static let waitingForSteamRepair = "Waiting for Steam to restore the game files. MiningOrca checks the selected game's installation state automatically every 10 seconds."
+        static let waitingForSteamRepair = "Waiting for Steam to restore the game files. Orca Unlocker Next checks the selected game's installation state automatically every 10 seconds."
         static let copyReportPath = "Copy report path"
         static let showReportInFinder = "Show report archive in Finder"
         static let copyFullPath = "Copy full path"
@@ -252,8 +252,8 @@ enum AppText {
 
     enum Errors {
         static let quitGameBeforeDebug = "Quit the game before starting a debug session."
-        static let debugPrecleanFailed = "MiningOrca could not reach a clean installation state before the debug session."
-        static let debugCleanupFailed = "MiningOrca could not verify a clean installation state after the debug session."
+        static let debugPrecleanFailed = "Orca Unlocker Next could not reach a clean installation state before the debug session."
+        static let debugCleanupFailed = "Orca Unlocker Next could not verify a clean installation state after the debug session."
 
         static func invalidPurchaseDate(field: String, value: String) -> String {
             "Invalid \(field) '\(value)'. Use dd.MM.yyyy, for example 05.09.2026."

@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import MiningOrcaLauncherCore
+@testable import OrcaUnlockerNextLauncherCore
 
 struct SteamHelperIntegrationTests {
     private let processBootstrap: Void = bootstrapTestProcess()

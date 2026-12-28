@@ -1,6 +1,8 @@
 ### Overview
 
-![Orca Unlocker Overview](screens/game_overview.png)
+> Screenshots show the original Orca Unlocker by MiningOrca. Next keeps the same layout.
+
+![Original launcher overview](screens/game_overview.png)
 
 The **Overview** tab contains the main configuration and installation controls.
 
@@ -48,19 +50,19 @@ Each DLC entry shows:
 
 ### File status
 
-Orca Unlocker checks the game installation for files associated with each DLC.
+Orca Unlocker Next checks the game installation for files associated with each DLC.
 
 A DLC may be shown as:
 
 - **Files present** — the expected DLC files were found.
-- **Probably missing files** — the DLC is known to Orca Unlocker, but its files do not appear to be installed.
-- **Files unknown** — well, basically exactly what the name says: Orca Unlocker has no idea what's going on with these files.
+- **Probably missing files** — the DLC is known to Orca Unlocker Next, but its files do not appear to be installed.
+- **Files unknown** — well, basically exactly what the name says: Orca Unlocker Next has no idea what's going on with these files.
 
 `Probably missing files` is not exactly `Missing files`: file layouts differ between games and not every DLC can be detected perfectly.
 
-Use **Open DLC files folder** if you want to inspect the relevant game files manually. But again, Orca Unlocker does not always detect the folder perfectly.
+Use **Open DLC files folder** if you want to inspect the relevant game files manually. But again, Orca Unlocker Next does not always detect the folder perfectly.
 
-Orca Unlocker currently does **not** download missing DLC files automatically.
+Orca Unlocker Next currently does **not** download missing DLC files automatically.
 
 
 ### DLC status
@@ -98,9 +100,9 @@ which means the DLC uses the purchase date configured on the **Overview** page.
 
 The **Diagnostics** tab is mostly here for when something does not work and I need to figure out why. Really hope you'll never need this page.
 
-At the top you can see the paths Orca Unlocker detected for:
+At the top you can see the paths Orca Unlocker Next detected for:
 
-- **.orcaunlocker** — the game's Orca Unlocker configuration and runtime data directory.
+- **.orcaunlocker** — the game's Orca Unlocker Next configuration and runtime data directory.
 - **Steam API** — the Steam API library or location detected for the selected game.
 
 The blue paths can be copied, and **Open** opens the corresponding location in Finder.

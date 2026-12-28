@@ -1,12 +1,12 @@
 import ArgumentParser
 import Foundation
-import MiningOrcaLauncherCore
+import OrcaUnlockerNextLauncherCore
 
 @main
 struct DlcUnlockerCLI: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
-        commandName: "orcaunlocker",
-        abstract: "Manage MiningOrca dlc unlocker runtime installations.",
+        commandName: "orca-unlocker-next",
+        abstract: "Manage Orca Unlocker Next runtime installations.",
         subcommands: [
             Games.self,
             State.self,
@@ -92,7 +92,7 @@ private struct Games: ParsableCommand {
 }
 
 private struct State: ParsableCommand {
-    static let configuration = CommandConfiguration(abstract: "Inspect MiningOrca installation state for a game.")
+    static let configuration = CommandConfiguration(abstract: "Inspect Orca Unlocker Next installation state for a game.")
 
     @OptionGroup var game: GameOptions
     @OptionGroup var runtime: RuntimeOptions

@@ -63,7 +63,7 @@ enum ApplyError: Error, LocalizedError {
         switch self {
         case .brokenInstallation(let issues):
             let details = issues.isEmpty ? "unknown inconsistent installation state" : issues.joined(separator: " ")
-            return "Runtime installation is inconsistent. Use Restore to remove MiningOrca leftovers, then verify the game files in Steam before Apply. \(details)"
+            return "Runtime installation is inconsistent. Use Restore to remove previous installation files, then verify the game files in Steam before Apply. \(details)"
         case .postconditionFailed(let transport, let profile, let actual):
             return "Apply finished but installation verification failed: expected \(transport.rawValue)/\(profile.rawValue), got \(actual.kind.rawValue)/\(actual.runtimeIdentity.displayText)."
         }

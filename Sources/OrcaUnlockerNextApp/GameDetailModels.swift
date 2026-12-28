@@ -1,6 +1,6 @@
 import AppKit
 import Foundation
-import MiningOrcaLauncherCore
+import OrcaUnlockerNextLauncherCore
 
 struct GameArtworkImages {
     let portrait: NSImage?

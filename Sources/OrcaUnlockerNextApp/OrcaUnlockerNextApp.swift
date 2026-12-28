@@ -3,7 +3,7 @@ import SwiftUI
 
 @main
 @MainActor
-struct OrcaUnlockerApp: App {
+struct OrcaUnlockerNextApp: App {
     @StateObject private var model = LauncherAppModel()
 
     init() {

@@ -1,10 +1,6 @@
 name: Release
 
 on:
-  push:
-    branches:
-      - main
-
   workflow_dispatch:
     inputs:
       runtime_tag:
@@ -234,7 +230,7 @@ jobs:
           echo "runtime_dir=$RUNTIME_DIR" >> "$GITHUB_OUTPUT"
           echo "tag=$MINESHAFT_TAG" >> "$GITHUB_OUTPUT"
 
-      - name: Build Orca Unlocker
+      - name: Build Orca Unlocker Next
         env:
           ORCAUNLOCKER_RUNTIME_DIR: ${{ steps.mineshaft.outputs.runtime_dir }}
           ORCAUNLOCKER_VERSION: ${{ steps.version.outputs.version }}
@@ -257,8 +253,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          APP="dist/Orca Unlocker.app"
-          ZIP="dist/Orca-Unlocker-macOS.zip"
+          APP="dist/Orca Unlocker Next.app"
+          ZIP="dist/Orca-Unlocker-Next-macOS.zip"
           PLIST="$APP/Contents/Info.plist"
           RUNTIME="$APP/Contents/Resources/Runtime"
 
@@ -309,10 +305,10 @@ jobs:
           set -euo pipefail
 
           gh release create "$RELEASE_TAG" \
-            "dist/Orca-Unlocker-macOS.zip" \
-            "dist/Orca-Unlocker-macOS.zip.sha256" \
+            "dist/Orca-Unlocker-Next-macOS.zip" \
+            "dist/Orca-Unlocker-Next-macOS.zip.sha256" \
             --target "$GITHUB_SHA" \
-            --title "Orca Unlocker $RELEASE_TAG" \
+            --title "Orca Unlocker Next $RELEASE_TAG" \
             --notes "Mineshaft runtime: $MINESHAFT_TAG" \
             --latest
 
@@ -324,11 +320,11 @@ jobs:
         shell: bash
         run: |
           {
-            echo "## Orca Unlocker $RELEASE_TAG"
+            echo "## Orca Unlocker Next $RELEASE_TAG"
             echo
             echo "- Release kind: \`$RELEASE_KIND\`"
             echo "- Launcher commit: \`$GITHUB_SHA\`"
             echo "- Mineshaft runtime: \`$MINESHAFT_TAG\`"
             echo "- Build: \`${{ github.run_number }}\`"
-            echo "- Asset: \`Orca-Unlocker-macOS.zip\`"
+            echo "- Asset: \`Orca-Unlocker-Next-macOS.zip\`"
           } >> "$GITHUB_STEP_SUMMARY"

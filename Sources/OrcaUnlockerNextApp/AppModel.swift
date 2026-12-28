@@ -1,6 +1,6 @@
 import Combine
 import Foundation
-import MiningOrcaLauncherCore
+import OrcaUnlockerNextLauncherCore
 
 private enum ConfigurationValidationError: Error, LocalizedError {
     case invalidPurchaseDate(field: String, value: String)

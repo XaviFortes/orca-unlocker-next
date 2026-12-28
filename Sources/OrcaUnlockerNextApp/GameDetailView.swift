@@ -1,6 +1,6 @@
 @preconcurrency import AppKit
 import SwiftUI
-import MiningOrcaLauncherCore
+import OrcaUnlockerNextLauncherCore
 
 struct GameDetailView: View {
     @ObservedObject var model: LauncherAppModel

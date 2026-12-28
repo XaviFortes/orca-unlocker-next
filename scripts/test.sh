@@ -15,8 +15,8 @@ cargo test \
 swift build
 
 BIN_DIR="$(swift build --show-bin-path)"
-"$BIN_DIR/orcaunlocker" --help >/dev/null
-"$BIN_DIR/orcaunlocker" apply --help | /usr/bin/grep -q -- "--transport"
+"$BIN_DIR/orca-unlocker-next" --help >/dev/null
+"$BIN_DIR/orca-unlocker-next" apply --help | /usr/bin/grep -q -- "--transport"
 
-MININGORCA_STEAM_HELPER="$ROOT/helper/target/release/miningorca-steam-helper" \
+MININGORCA_STEAM_HELPER="$ROOT/helper/target/release/orca-unlocker-next-steam-helper" \
   swift test --no-parallel

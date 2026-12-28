@@ -1,5 +1,5 @@
 import Foundation
-import MiningOrcaLauncherCore
+import OrcaUnlockerNextLauncherCore
 
 enum DLCPolicyDraft: CaseIterable, Identifiable {
     case all

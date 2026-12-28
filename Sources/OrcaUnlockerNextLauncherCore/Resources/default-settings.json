@@ -5,7 +5,7 @@
     "cacheTTLSeconds": 3600,
     "requestTimeoutSeconds": 7,
     "maxConcurrentRequests": 6,
-    "userAgent": "MiningOrcaLauncher"
+    "userAgent": "OrcaUnlockerNextLauncher"
   },
   "cache": {
     "directoryName": "MiningOrca/dlc",

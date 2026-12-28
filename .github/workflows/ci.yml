@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches:
+      - main
       - ci
   pull_request:
 
@@ -27,6 +28,9 @@ jobs:
         run: |
           bash -n scripts/*.sh
 
+      - name: Test Rust helper
+        run: cargo test --locked --manifest-path helper/Cargo.toml
+
       - name: Build Rust helper
         run: |
           ./scripts/build-helper.sh
@@ -35,4 +39,4 @@ jobs:
         run: |
           swift build \
             -c release \
-            --product OrcaUnlockerApp
+            --product OrcaUnlockerNextApp

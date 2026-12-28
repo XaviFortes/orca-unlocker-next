@@ -1,5 +1,5 @@
 import SwiftUI
-import MiningOrcaLauncherCore
+import OrcaUnlockerNextLauncherCore
 
 struct ContentView: View {
     @ObservedObject var model: LauncherAppModel

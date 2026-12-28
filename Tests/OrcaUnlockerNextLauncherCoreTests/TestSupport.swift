@@ -1,5 +1,5 @@
 import Foundation
-@testable import MiningOrcaLauncherCore
+@testable import OrcaUnlockerNextLauncherCore
 
 enum TestSupportError: LocalizedError {
     case missingRustHelper(URL)
@@ -33,7 +33,7 @@ func rustHelperExecutable() throws -> URL {
     let url = ProcessInfo.processInfo.environment["MININGORCA_STEAM_HELPER"]
         .map { URL(fileURLWithPath: $0, isDirectory: false) }
         ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
-            .appendingPathComponent("helper/target/release/miningorca-steam-helper")
+            .appendingPathComponent("helper/target/release/orca-unlocker-next-steam-helper")
 
     guard FileManager.default.isExecutableFile(atPath: url.path) else {
         throw TestSupportError.missingRustHelper(url)

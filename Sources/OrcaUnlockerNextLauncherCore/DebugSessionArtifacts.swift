@@ -25,7 +25,7 @@ enum DebugSessionArtifacts {
         try fileSystem.createDirectory(at: cacheRoot, withIntermediateDirectories: true)
 
         let timestamp = archiveTimestamp(Date())
-        let baseName = "MiningOrca-Diagnostics-\(game.appID)-\(timestamp)"
+        let baseName = "Orca-Unlocker-Next-Diagnostics-\(game.appID)-\(timestamp)"
         let sessionName = uniqueSessionName(baseName, cacheRoot: cacheRoot, fileSystem: fileSystem)
         let directory = cacheRoot.appendingPathComponent(sessionName, isDirectory: true)
         let archiveURL = cacheRoot.appendingPathComponent("\(sessionName).zip", isDirectory: false)
@@ -230,7 +230,7 @@ enum DebugSessionArtifacts {
         }
 
         var lines: [String] = [
-            "MiningOrca Diagnostic Report",
+            "Orca Unlocker Next Diagnostic Report",
             "",
             "Game",
             "  Name: \(game.name)",

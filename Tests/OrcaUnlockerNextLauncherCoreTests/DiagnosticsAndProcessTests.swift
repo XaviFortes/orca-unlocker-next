@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import MiningOrcaLauncherCore
+@testable import OrcaUnlockerNextLauncherCore
 
 struct DiagnosticsAndProcessTests {
     private let processBootstrap: Void = bootstrapTestProcess()

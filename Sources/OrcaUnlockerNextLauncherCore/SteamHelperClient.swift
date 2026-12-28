@@ -50,7 +50,7 @@ struct SteamHelperClient: Sendable {
             candidates.append(URL(fileURLWithPath: configuredPath))
         }
 
-        if let bundled = Bundle.main.url(forAuxiliaryExecutable: "miningorca-steam-helper") {
+        if let bundled = Bundle.main.url(forAuxiliaryExecutable: "orca-unlocker-next-steam-helper") {
             candidates.append(bundled)
         }
 
@@ -59,7 +59,7 @@ struct SteamHelperClient: Sendable {
                 .appendingPathComponent("helper")
                 .appendingPathComponent("target")
                 .appendingPathComponent("release")
-                .appendingPathComponent("miningorca-steam-helper")
+                .appendingPathComponent("orca-unlocker-next-steam-helper")
         )
 
         if let existing = candidates.first(where: { fileSystem.isExecutableFile(atPath: $0.path) }) {

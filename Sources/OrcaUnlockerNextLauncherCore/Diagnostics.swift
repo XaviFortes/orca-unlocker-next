@@ -140,7 +140,7 @@ struct DiagnosticsService {
     ) -> DiagnosticReport {
         let requestedLines = max(1, lineLimit ?? diagnosticsSettings.logTailLines)
         var lines: [String] = [
-            "MiningOrca diagnostic report",
+            "Orca Unlocker Next diagnostic report",
             "Game: \(game.name) [\(game.appID)]",
             "Target: \(target.relativePath)",
             "Recommended transport: \(target.recommendedTransport.rawValue)",

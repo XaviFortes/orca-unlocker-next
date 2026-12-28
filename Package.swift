@@ -2,18 +2,18 @@
 import PackageDescription
 
 let package = Package(
-    name: "MiningOrcaLauncher",
+    name: "OrcaUnlockerNextLauncher",
     platforms: [
         .macOS(.v13)
     ],
     products: [
         .executable(
-            name: "orcaunlocker",
+            name: "orca-unlocker-next",
             targets: ["DlcUnlockerCLI"]
         ),
         .executable(
-            name: "OrcaUnlockerApp",
-            targets: ["MiningOrcaApp"]
+            name: "OrcaUnlockerNextApp",
+            targets: ["OrcaUnlockerNextApp"]
         ),
     ],
     dependencies: [
@@ -36,7 +36,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "MiningOrcaLauncherCore",
+            name: "OrcaUnlockerNextLauncherCore",
             dependencies: [
                 .product(name: "Logging", package: "swift-log"),
             ],
@@ -45,20 +45,20 @@ let package = Package(
         .executableTarget(
             name: "DlcUnlockerCLI",
             dependencies: [
-                "MiningOrcaLauncherCore",
+                "OrcaUnlockerNextLauncherCore",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ]
         ),
         .testTarget(
-            name: "MiningOrcaLauncherCoreTests",
+            name: "OrcaUnlockerNextLauncherCoreTests",
             dependencies: [
-                "MiningOrcaLauncherCore",
+                "OrcaUnlockerNextLauncherCore",
                 .product(name: "Testing", package: "swift-testing"),
             ]
         ),
         .executableTarget(
-            name: "MiningOrcaApp",
-            dependencies: ["MiningOrcaLauncherCore"]
+            name: "OrcaUnlockerNextApp",
+            dependencies: ["OrcaUnlockerNextLauncherCore"]
         ),
     ]
 )
