@@ -4,9 +4,15 @@ A native Steam DLC unlocker for macOS 13 and later, maintained by [XaviFortes](h
 
 This project continues [Orca Unlocker](https://github.com/MiningOrca/orcaunlocker), originally developed by **MiningOrca**. It preserves the original Git history. Please report issues with Next [here](https://github.com/XaviFortes/orca-unlocker-next/issues).
 
+## [Download the macOS library preview](https://github.com/XaviFortes/orca-unlocker-next/releases/tag/v0.1.0-preview.1)
+
+The first public build is a **read-only Steam library browser** for Apple Silicon and Intel Macs running macOS 13 or later. It does not include Mineshaft, modify games, or unlock DLC. The full launcher guide below covers features outside this preview.
+
+Unzip the release and open **Orca Unlocker Next.app**. The build is ad-hoc signed and has not been notarized by Apple. macOS may block it. Search by title or App ID, reveal folders in Finder, or press **⌘R** after reconnecting a drive. Click **Unavailable libraries** for scan details.
+
 ## Steam library discovery
 
-You can leave external drives disconnected. The launcher scans available Steam libraries and skips unavailable ones with a warning. If none of the configured libraries can be read, it reports the error. Reconnect a drive and reopen the launcher to include its games again.
+You can leave external drives disconnected. The launcher scans available Steam libraries and skips unavailable ones with a warning. If none of the configured libraries can be read, it reports the error. Reconnect a drive and refresh the preview or reopen the launcher to include its games again.
 
 Next keeps the original settings and game configuration paths, including `.orcaunlocker`. Both versions can access the same files.
 
@@ -24,7 +30,9 @@ The project uses Swift 6, Rust with Cargo, and the macOS SDK. Run `bash scripts/
 cargo test --locked --manifest-path helper/Cargo.toml discovery_tests
 ```
 
-The app bundle is named `Orca Unlocker Next.app` and the CLI is `orca-unlocker-next`. Packaging requires separate Mineshaft runtime artifacts. Source builds and tests do not include those binaries.
+To reproduce the preview, install both Rust Darwin targets (Apple Silicon and Intel) and run `bash scripts/build-preview.sh`. The output ZIP and checksum are in `dist/`. The preview compiles the shared discovery module into a standalone scanner.
+
+The full app bundle is named `Orca Unlocker Next.app` and the CLI is `orca-unlocker-next`. Packaging requires separate Mineshaft runtime artifacts. Source builds and tests do not include those binaries.
 
 ## Credits and license
 

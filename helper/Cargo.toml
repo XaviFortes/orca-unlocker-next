@@ -1,5 +1,6 @@
 [package]
 name = "orca-unlocker-next-steam-helper"
+default-run = "orca-unlocker-next-steam-helper"
 version = "0.1.0"
 edition = "2024"
 publish = false

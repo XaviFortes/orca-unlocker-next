@@ -29,5 +29,6 @@ struct OrcaUnlockerNextApp: App {
                 .frame(minWidth: 1080, minHeight: 760)
         }
         .defaultSize(width: 1420, height: 960)
+        .commands { CreditsCommands() }
     }
 }

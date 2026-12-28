@@ -5,3 +5,4 @@ __MACOSX/
 .swiftpm/
 helper/target/
 .idea/
+dist/

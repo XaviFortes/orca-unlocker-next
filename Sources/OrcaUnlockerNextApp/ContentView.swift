@@ -53,6 +53,7 @@ struct ContentView: View {
             }
         }
         .searchable(text: $model.searchText, placement: .sidebar, prompt: AppText.GameDetail.searchGames)
+        .safeAreaInset(edge: .bottom, spacing: 0) { ProjectFooter() }
     }
 
     @ViewBuilder
